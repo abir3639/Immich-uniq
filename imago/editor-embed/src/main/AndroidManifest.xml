@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-feature
+        android:glEsVersion="0x00030000"
+        android:required="false" />
+
+    <application>
+        <activity
+            android:name="eu.studio742.imago.embed.ImagoEditorActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"
+            android:exported="false"
+            android:hardwareAccelerated="true"
+            android:theme="@style/Theme.ImagoEmbed" />
+
+        <provider
+            android:name="eu.studio742.imago.embed.ImagoFileProvider"
+            android:authorities="${applicationId}.imago.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/imago_embed_file_paths" />
+        </provider>
+
+        <provider
+            android:name="eu.studio742.imago.embed.ImagoRecipeShareFileProvider"
+            android:authorities="${applicationId}.share"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/imago_embed_file_paths" />
+        </provider>
+    </application>
+</manifest>
